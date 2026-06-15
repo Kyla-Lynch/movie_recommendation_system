@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Match — Movie Recommendation System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="marquee">
+      <div class="marquee__bulbs" aria-hidden="true"></div>
+      <h1 class="marquee__title">Reel Match</h1>
+      <p class="marquee__subtitle">Pick a few films you like. We'll find what's next.</p>
+    </header>
+
+    <section class="picks-section">
+      <div class="section-heading">
+        <h2>1. Choose films you've enjoyed</h2>
+        <span class="section-heading__count" id="picksCount">0 selected</span>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search by title..." aria-label="Search movies">
+        <select id="genreFilter" aria-label="Filter by genre">
+          <option value="">All genres</option>
+        </select>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <h2>2. Your recommendations</h2>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <p>Select two or three films above to build your taste profile. Recommendations will appear here.</p>
+      </div>
+
+      <div class="taste-profile" id="tasteProfile" hidden>
+        <span class="taste-profile__label">Your taste profile</span>
+        <div class="taste-profile__tags" id="tasteTags"></div>
+      </div>
+
+      <div class="movie-grid movie-grid--results" id="resultsGrid"></div>
+    </section>
+
+    <footer class="page-footer">
+      <p>Built by Kyla Lynch &middot; Content-based recommendations from a small local dataset, no external API.</p>
+    </footer>
+
+  </div>
+
+  <template id="movieCardTemplate">
+    <article class="movie-card" data-card>
+      <div class="movie-card__header">
+        <h3 class="movie-card__title" data-title></h3>
+        <span class="movie-card__year" data-year></span>
+      </div>
+      <div class="movie-card__genres" data-genres></div>
+      <div class="movie-card__footer">
+        <span class="movie-card__rating" data-rating></span>
+        <button type="button" class="movie-card__btn" data-toggle></button>
+      </div>
+    </article>
+  </template>
+
+  <template id="resultCardTemplate">
+    <article class="movie-card movie-card--result" data-card>
+      <div class="movie-card__header">
+        <h3 class="movie-card__title" data-title></h3>
+        <span class="movie-card__year" data-year></span>
+      </div>
+      <div class="movie-card__genres" data-genres></div>
+      <div class="movie-card__footer">
+        <span class="movie-card__rating" data-rating></span>
+        <span class="movie-card__match" data-match></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="movies.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
